@@ -14,8 +14,30 @@ const otpTransport = () => {
     port: Number(process.env.SMTP_PORT || 587),
     secure: process.env.SMTP_SECURE === 'true',
     requireTLS: true,
+    connectionTimeout: 7000,
+    greetingTimeout: 7000,
+    socketTimeout: 10000,
     auth: { user: smtpUser, pass: smtpPass },
   });
+};
+
+const sendOtpViaResend = async (toEmail, otp) => {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return false;
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: process.env.RESEND_FROM || 'WatchStore <onboarding@resend.dev>',
+      to: [toEmail],
+      subject: 'Mã xác thực đăng nhập WatchStore',
+      text: `Mã OTP của bạn là ${otp}. Mã có hiệu lực trong 5 phút.`,
+    }),
+  });
+  return response.ok;
 };
 
 const authUser = async (req, res) => {
@@ -35,27 +57,48 @@ const authUser = async (req, res) => {
     user.otpExpiresAt = new Date(Date.now() + 5 * 60 * 1000);
     await user.save();
 
-    const transport = otpTransport();
-    if (transport) {
-      await transport.sendMail({
-        from: process.env.SMTP_FROM || process.env.GMAIL_USER || process.env.SMTP_USER,
-        to: user.email,
-        subject: 'Mã xác thực đăng nhập',
-        text: `Mã OTP của bạn là ${otp}. Mã có hiệu lực trong 5 phút.`,
-      });
-    } else if (process.env.NODE_ENV === 'production') {
-      user.otpHash = undefined;
-      user.otpExpiresAt = undefined;
-      await user.save();
-      return res.status(503).json({ message: 'Chưa cấu hình SMTP để gửi mã OTP' });
-    }
-
     console.info(`[OTP ${user.email}] ${otp}`);
 
-    res.json({ message: 'Mã OTP đã được gửi đến email của bạn' });
+    // 1. Ưu tiên gửi qua HTTPS API (Resend) nếu có cấu hình (không bị Render Free chặn cổng SMTP)
+    if (process.env.RESEND_API_KEY) {
+      try {
+        const sent = await sendOtpViaResend(user.email, otp);
+        if (sent) {
+          return res.json({ message: 'Mã OTP đã được gửi đến email của bạn' });
+        }
+      } catch (resendErr) {
+        console.error('Resend email failed:', resendErr.message);
+      }
+    }
+
+    // 2. Gửi qua Gmail SMTP (hoạt động tốt trên localhost / VPS mở cổng 587)
+    const transport = otpTransport();
+    if (transport) {
+      try {
+        await transport.sendMail({
+          from: process.env.SMTP_FROM || process.env.GMAIL_USER || process.env.SMTP_USER,
+          to: user.email,
+          subject: 'Mã xác thực đăng nhập',
+          text: `Mã OTP của bạn là ${otp}. Mã có hiệu lực trong 5 phút.`,
+        });
+        return res.json({ message: 'Mã OTP đã được gửi đến email của bạn' });
+      } catch (mailError) {
+        console.error('OTP SMTP delivery failed (host may block outbound SMTP):', mailError.message);
+        // Fallback cho môi trường demo/Render Free khi cổng SMTP bị chặn
+        return res.json({
+          message: 'Server Render gói Free chặn cổng gửi mail SMTP. Dùng mã OTP dự phòng bên dưới để đăng nhập:',
+          demoOtp: otp,
+        });
+      }
+    }
+
+    return res.json({
+      message: 'Mã OTP đã được tạo (chưa cấu hình SMTP):',
+      demoOtp: otp,
+    });
   } catch (error) {
-    console.error('OTP email delivery failed:', error.message);
-    res.status(500).json({ message: 'Không gửi được OTP qua Gmail. Kiểm tra email và App Password trong file .env.' });
+    console.error('Login error:', error.message);
+    res.status(500).json({ message: 'Không thể xử lý yêu cầu đăng nhập lúc này.' });
   }
 };
 

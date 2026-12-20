@@ -11,6 +11,7 @@ const LoginPage = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [otp, setOtp] = useState('');
+  const [demoOtp, setDemoOtp] = useState('');
   const [otpPending, setOtpPending] = useState(false);
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -26,6 +27,7 @@ const LoginPage = () => {
       const { data } = await axios.post(`${API_URL}/login`, { email: cleanEmail, password });
       setOtpPending(true);
       setOtp('');
+      setDemoOtp(data.demoOtp || '');
       setMessage(data.message || 'Mã xác thực đã được gửi.');
     } catch (error) {
       setErrorMessage(
@@ -59,6 +61,7 @@ const LoginPage = () => {
   const backToPassword = () => {
     setOtpPending(false);
     setOtp('');
+    setDemoOtp('');
     setMessage('');
     setErrorMessage('');
   };
@@ -97,7 +100,21 @@ const LoginPage = () => {
               role="status"
               className="mb-5 rounded-2xl bg-emerald-500/12 border border-emerald-500/30 px-4 py-3 text-xs sm:text-sm text-emerald-200"
             >
-              {message}
+              <div>{message}</div>
+              {demoOtp && (
+                <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-[#07080b]/70 border border-[#d4af37]/35 px-3 py-2">
+                  <span className="font-mono text-lg font-bold tracking-[0.35em] text-[#f0d78c]">
+                    {demoOtp}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setOtp(demoOtp)}
+                    className="px-3 py-1 rounded-full bg-gold-gradient text-[#07080b] text-xs font-bold hover:brightness-110 transition-all"
+                  >
+                    Điền nhanh
+                  </button>
+                </div>
+              )}
             </div>
           )}
           {errorMessage && (
