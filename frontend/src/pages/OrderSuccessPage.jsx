@@ -24,7 +24,7 @@ const OrderSuccessPage = () => {
   useEffect(() => {
     const fetchOrder = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/orders/${id}`);
+        const { data } = await axios.get(`/api/orders/${id}`);
         setOrder(data);
       } catch (err) {
         console.error('Lỗi tải chi tiết đơn hàng:', err);

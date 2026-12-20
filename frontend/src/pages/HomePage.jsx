@@ -120,9 +120,9 @@ const HomePage = () => {
     const fetchProducts = async () => {
       try {
         const [productsRes, topSellingRes, newsRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/products'),
-          axios.get('http://localhost:5000/api/products/top-selling'),
-          axios.get('http://localhost:5000/api/news?limit=3'),
+          axios.get('/api/products'),
+          axios.get('/api/products/top-selling'),
+          axios.get('/api/news?limit=3'),
         ]);
 
         const availableProducts = Array.isArray(productsRes.data) ? productsRes.data : [];

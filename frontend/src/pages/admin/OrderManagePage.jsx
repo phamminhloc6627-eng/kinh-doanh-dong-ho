@@ -11,7 +11,7 @@ const OrderManagePage = () => {
   const fetchOrders = useCallback(async () => {
     try {
       const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
-      const { data } = await axios.get('http://localhost:5000/api/orders', {
+      const { data } = await axios.get('/api/orders', {
         headers: { Authorization: `Bearer ${userInfo?.token}` },
       });
       setOrders(Array.isArray(data) ? data : []);
@@ -27,7 +27,7 @@ const OrderManagePage = () => {
     const init = async () => {
       try {
         const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
-        const { data } = await axios.get('http://localhost:5000/api/orders', {
+        const { data } = await axios.get('/api/orders', {
           headers: { Authorization: `Bearer ${userInfo?.token}` },
         });
         if (!cancelled) setOrders(Array.isArray(data) ? data : []);
@@ -45,7 +45,7 @@ const OrderManagePage = () => {
     try {
       const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
       await axios.patch(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `/api/orders/${orderId}/status`,
         { status: newStatus },
         { headers: { Authorization: `Bearer ${userInfo?.token}` } }
       );

@@ -13,7 +13,7 @@ const localImages = new Map(
 );
 const localPhoto = title => {
   const file = localImages.get(title.normalize('NFC').toLocaleLowerCase());
-  return file ? `http://localhost:${process.env.PORT || 5000}/uploads/${encodeURIComponent(file)}` : null;
+  return file ? `/uploads/${encodeURIComponent(file)}` : null;
 };
 const demoProducts = [
   // Existing demo products: keep these so rerunning this script is safe.

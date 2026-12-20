@@ -27,7 +27,7 @@ const RegisterPage = () => {
     setSubmitting(true);
     try {
       const cleanEmail = email.trim().toLowerCase();
-      await axios.post('http://localhost:5000/api/users', {
+      await axios.post('/api/users', {
         name: name.trim(),
         email: cleanEmail,
         password,

@@ -65,7 +65,7 @@ const NewsManagePage = () => {
   const fetchNews = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('http://localhost:5000/api/news');
+      const res = await axios.get('/api/news');
       setNewsList(Array.isArray(res.data) ? res.data : []);
     } catch (error) {
       console.error('Lỗi khi tải danh sách tin tức:', error);
@@ -76,7 +76,7 @@ const NewsManagePage = () => {
 
   const fetchGalleryFiles = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/upload/files');
+      const res = await axios.get('/api/upload/files');
       setGalleryFiles(Array.isArray(res.data) ? res.data : []);
     } catch (error) {
       console.error('Lỗi khi tải danh sách ảnh local:', error);
@@ -88,8 +88,8 @@ const NewsManagePage = () => {
     const init = async () => {
       try {
         const [newsRes, filesRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/news'),
-          axios.get('http://localhost:5000/api/upload/files'),
+          axios.get('/api/news'),
+          axios.get('/api/upload/files'),
         ]);
         if (!cancelled) {
           setNewsList(Array.isArray(newsRes.data) ? newsRes.data : []);
@@ -115,7 +115,7 @@ const NewsManagePage = () => {
       const uploadFormData = new FormData();
       uploadFormData.append('image', file);
 
-      const res = await axios.post('http://localhost:5000/api/upload?folder=news', uploadFormData, {
+      const res = await axios.post('/api/upload?folder=news', uploadFormData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
@@ -172,10 +172,10 @@ const NewsManagePage = () => {
       const headers = { Authorization: `Bearer ${userInfo?.token}` };
 
       if (editingArticle) {
-        await axios.put(`http://localhost:5000/api/news/${editingArticle._id}`, formData, { headers });
+        await axios.put(`/api/news/${editingArticle._id}`, formData, { headers });
         setMessage({ text: 'Cập nhật bài viết thành công!', type: 'success' });
       } else {
-        await axios.post('http://localhost:5000/api/news', formData, { headers });
+        await axios.post('/api/news', formData, { headers });
         setMessage({ text: 'Thêm bài viết mới thành công!', type: 'success' });
       }
 
@@ -201,7 +201,7 @@ const NewsManagePage = () => {
 
     try {
       const headers = { Authorization: `Bearer ${userInfo?.token}` };
-      await axios.delete(`http://localhost:5000/api/news/${id}`, { headers });
+      await axios.delete(`/api/news/${id}`, { headers });
       setMessage({ text: 'Đã xóa bài viết thành công!', type: 'success' });
       fetchNews();
       setTimeout(() => setMessage({ text: '', type: '' }), 4000);

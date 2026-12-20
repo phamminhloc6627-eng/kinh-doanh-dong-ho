@@ -22,7 +22,7 @@ const ProductDeletePage = () => {
 
     const fetchProduct = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/products/${id}`);
+        const { data } = await axios.get(`/api/products/${id}`);
         setTitle(data.title);
         setBrand(data.brand);
         setPrice(data.price);
@@ -43,7 +43,7 @@ const ProductDeletePage = () => {
         const userInfo = JSON.parse(localStorage.getItem('userInfo'));
         const config = { headers: { Authorization: `Bearer ${userInfo?.token}` } };
         
-        await axios.delete(`http://localhost:5000/api/products/${id}`, config);
+        await axios.delete(`/api/products/${id}`, config);
         alert('Xóa sản phẩm thành công!');
         navigate('/admin/products');
       } catch (error) {

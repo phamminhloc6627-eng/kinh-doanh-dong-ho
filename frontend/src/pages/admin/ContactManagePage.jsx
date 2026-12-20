@@ -18,7 +18,7 @@ const ContactManagePage = () => {
     let cancelled = false;
     const fetchContacts = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/contacts', {
+        const { data } = await axios.get('/api/contacts', {
           headers: { Authorization: `Bearer ${userInfo?.token}` },
         });
         if (!cancelled) setContacts(Array.isArray(data) ? data : []);
@@ -39,7 +39,7 @@ const ContactManagePage = () => {
       if (notes !== undefined) payload.notes = notes;
 
       const { data } = await axios.patch(
-        `http://localhost:5000/api/contacts/${id}/status`,
+        `/api/contacts/${id}/status`,
         payload,
         { headers: { Authorization: `Bearer ${userInfo?.token}` } }
       );
@@ -58,7 +58,7 @@ const ContactManagePage = () => {
   const deleteHandler = async (id) => {
     if (!window.confirm('Bạn có chắc muốn xóa yêu cầu liên hệ này?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/contacts/${id}`, {
+      await axios.delete(`/api/contacts/${id}`, {
         headers: { Authorization: `Bearer ${userInfo?.token}` },
       });
       setContacts((prev) => prev.filter((c) => c._id !== id));

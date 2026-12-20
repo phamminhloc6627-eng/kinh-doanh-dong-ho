@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { FiEye, FiEyeOff, FiLock } from 'react-icons/fi';
 
-const API_URL = 'http://localhost:5000/api/users';
+const API_URL = '/api/users';
 
 const LoginPage = () => {
   const location = useLocation();
@@ -32,7 +32,7 @@ const LoginPage = () => {
         error.response?.data?.message ||
           (error.response
             ? `Máy chủ từ chối gửi mã xác thực (HTTP ${error.response.status}).`
-            : 'Không kết nối được với máy chủ đăng nhập ở localhost:5000. Hãy chạy lại backend rồi thử lại.')
+            : 'Không kết nối được với máy chủ đăng nhập. Vui lòng kiểm tra backend rồi thử lại.')
       );
     } finally {
       setLoading(false);

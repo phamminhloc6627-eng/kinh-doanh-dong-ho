@@ -24,12 +24,12 @@ const DashboardPage = () => {
         const headers = { Authorization: `Bearer ${userInfo?.token}` };
         
         // Lấy danh sách đơn hàng thật
-        const { data: ordersData } = await axios.get('http://localhost:5000/api/orders', { headers });
+        const { data: ordersData } = await axios.get('/api/orders', { headers });
         setOrders(Array.isArray(ordersData) ? ordersData : []);
 
         // Lấy top 5 sản phẩm bán chạy nhất tháng
         try {
-          const { data: topData } = await axios.get('http://localhost:5000/api/products/top-selling');
+          const { data: topData } = await axios.get('/api/products/top-selling');
           setTopSelling(Array.isArray(topData) ? topData.slice(0, 5) : []);
         } catch (e) {
           console.error('Lỗi tải top selling:', e);
@@ -38,7 +38,7 @@ const DashboardPage = () => {
         // Lấy số lượng người dùng nếu là Admin
         if (userInfo?.role === 'admin') {
           try {
-            const { data: usersData } = await axios.get('http://localhost:5000/api/users', { headers });
+            const { data: usersData } = await axios.get('/api/users', { headers });
             setUsersCount(Array.isArray(usersData) ? usersData.length : 0);
           } catch {
             setUsersCount(12);

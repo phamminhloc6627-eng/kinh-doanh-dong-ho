@@ -53,7 +53,7 @@ const CartPage = () => {
 
     const interval = setInterval(async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/orders/${order._id}/status`);
+        const { data } = await axios.get(`/api/orders/${order._id}/status`);
         if (data.isPaid) {
           setIsPaid(true);
           clearInterval(interval);
@@ -69,7 +69,7 @@ const CartPage = () => {
 
   const handleSimulatePayment = async () => {
     try {
-      await axios.post('http://localhost:5000/api/payments/simulate-sepay', {
+      await axios.post('/api/payments/simulate-sepay', {
         orderId: order._id,
       });
       setIsPaid(true);
@@ -126,7 +126,7 @@ const CartPage = () => {
     setErrorMessage('');
     try {
       const { data } = await axios.post(
-        'http://localhost:5000/api/orders',
+        '/api/orders',
         {
           items: cartItems.map((item) => ({ productId: item.product, qty: Number(item.qty) })),
           shippingAddress,
@@ -137,7 +137,7 @@ const CartPage = () => {
       setCartItems([]);
       setCheckoutOpen(false);
       try {
-        const { data: qrData } = await axios.get('http://localhost:5000/api/payments/bank-qr', {
+        const { data: qrData } = await axios.get('/api/payments/bank-qr', {
           params: {
             amount: data.totalAmount,
             description: `Don ${String(data._id).slice(-8)}`,

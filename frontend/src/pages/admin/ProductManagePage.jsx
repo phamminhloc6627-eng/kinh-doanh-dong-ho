@@ -15,7 +15,7 @@ const ProductManagePage = () => {
     let cancelled = false;
     const fetchProducts = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/products');
+        const { data } = await axios.get('/api/products');
         if (!cancelled) setProducts(data);
       } catch (error) {
         console.error('Lỗi lấy danh sách sản phẩm', error);

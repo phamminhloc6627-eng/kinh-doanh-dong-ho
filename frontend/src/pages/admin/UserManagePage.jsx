@@ -13,7 +13,7 @@ const UserManagePage = () => {
   const loadUsers = useCallback(async () => {
     try {
       const currentInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
-      const { data } = await axios.get('http://localhost:5000/api/users', { headers: { Authorization: `Bearer ${currentInfo.token}` } });
+      const { data } = await axios.get('/api/users', { headers: { Authorization: `Bearer ${currentInfo.token}` } });
       setUsers(data);
       setError('');
     } catch (err) { setError(err.response?.data?.message || 'Không tải được danh sách người dùng'); }
@@ -26,7 +26,7 @@ const UserManagePage = () => {
     const init = async () => {
       try {
         const currentInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
-        const { data } = await axios.get('http://localhost:5000/api/users', { headers: { Authorization: `Bearer ${currentInfo.token}` } });
+        const { data } = await axios.get('/api/users', { headers: { Authorization: `Bearer ${currentInfo.token}` } });
         if (!cancelled) {
           setUsers(data);
           setError('');
@@ -43,14 +43,14 @@ const UserManagePage = () => {
 
   const updateRole = async (user, role) => {
     try {
-      await axios.patch(`http://localhost:5000/api/users/${user._id}/role`, { role }, { headers: { Authorization: `Bearer ${info.token}` } });
+      await axios.patch(`/api/users/${user._id}/role`, { role }, { headers: { Authorization: `Bearer ${info.token}` } });
       loadUsers();
     } catch (err) { alert(err.response?.data?.message || 'Không cập nhật được quyền'); }
   };
   const deleteUser = async (user) => {
     if (!window.confirm(`Xóa tài khoản ${user.email}?`)) return;
     try {
-      await axios.delete(`http://localhost:5000/api/users/${user._id}`, { headers: { Authorization: `Bearer ${info.token}` } });
+      await axios.delete(`/api/users/${user._id}`, { headers: { Authorization: `Bearer ${info.token}` } });
       loadUsers();
     } catch (err) { alert(err.response?.data?.message || 'Không xóa được tài khoản'); }
   };

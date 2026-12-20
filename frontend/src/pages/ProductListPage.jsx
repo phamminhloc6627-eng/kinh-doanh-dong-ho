@@ -61,7 +61,7 @@ const ProductListPage = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/products');
+        const { data } = await axios.get('/api/products');
         if (data && data.length > 0) {
           setProducts(data);
         } else {

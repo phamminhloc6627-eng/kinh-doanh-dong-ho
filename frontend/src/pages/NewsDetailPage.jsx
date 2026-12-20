@@ -26,7 +26,7 @@ const NewsDetailPage = () => {
       try {
         setLoading(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        const { data } = await axios.get(`http://localhost:5000/api/news/${id}`);
+        const { data } = await axios.get(`/api/news/${id}`);
         setArticle(data.article);
         setRelated(Array.isArray(data.related) ? data.related : []);
       } catch (error) {

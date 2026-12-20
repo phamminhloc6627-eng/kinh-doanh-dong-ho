@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { FiFolder, FiX, FiSearch } from 'react-icons/fi';
 import axios from 'axios';
+import { API_BASE_URL } from '../../config/api';
 
 const ProductEditPage = () => {
   const { id } = useParams();
@@ -24,7 +25,7 @@ const ProductEditPage = () => {
   useEffect(() => {
     // Tải danh sách ảnh có sẵn trong thư mục uploads
     axios
-      .get('http://localhost:5000/api/upload/files')
+      .get('/api/upload/files')
       .then((res) => {
         setGalleryFiles(Array.isArray(res.data) ? res.data : []);
       })
@@ -33,7 +34,7 @@ const ProductEditPage = () => {
     if (isEditMode) {
       const fetchProduct = async () => {
         try {
-          const { data } = await axios.get(`http://localhost:5000/api/products/${id}`);
+          const { data } = await axios.get(`/api/products/${id}`);
           setTitle(data.title);
           setBrand(data.brand);
           setPrice(data.price);
@@ -60,8 +61,8 @@ const ProductEditPage = () => {
       if (imageFile) {
         const formData = new FormData();
         formData.append('image', imageFile);
-        const { data: uploaded } = await axios.post('http://localhost:5000/api/products/upload', formData, { ...config, headers: { ...config.headers, 'Content-Type': 'multipart/form-data' } });
-        imageUrl = `http://localhost:5000${uploaded.url}`;
+        const { data: uploaded } = await axios.post('/api/products/upload', formData, { ...config, headers: { ...config.headers, 'Content-Type': 'multipart/form-data' } });
+        imageUrl = `${API_BASE_URL}${uploaded.url}`;
       }
       if (!imageUrl) throw new Error('Vui lòng chọn ảnh sản phẩm');
       const productData = {
@@ -75,10 +76,10 @@ const ProductEditPage = () => {
       };
 
       if (isEditMode) {
-        await axios.put(`http://localhost:5000/api/products/${id}`, productData, config);
+        await axios.put(`/api/products/${id}`, productData, config);
         alert('Cập nhật sản phẩm thành công!');
       } else {
-        await axios.post('http://localhost:5000/api/products', productData, config);
+        await axios.post('/api/products', productData, config);
         alert('Thêm sản phẩm thành công!');
       }
       navigate('/admin/products');

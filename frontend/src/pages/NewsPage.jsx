@@ -45,7 +45,7 @@ const NewsPage = () => {
           params.search = searchTerm.trim();
         }
 
-        const res = await axios.get('http://localhost:5000/api/news', { params });
+        const res = await axios.get('/api/news', { params });
         setNews(Array.isArray(res.data) ? res.data : []);
       } catch (error) {
         console.error('Lỗi khi tải tin tức:', error);

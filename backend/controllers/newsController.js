@@ -8,7 +8,7 @@ const initialNewsData = [
     category: 'Kiến thức đồng hồ',
     author: 'Chuyên gia Hoàng Tuấn',
     readTime: '6 phút đọc',
-    thumbnail: 'http://localhost:5000/uploads/news/tin1.jpg',
+    thumbnail: '/uploads/news/tin1.jpg',
     views: 1250,
     content: `Rolex luôn là biểu tượng của đẳng cấp và sự sang trọng. Tuy nhiên, sự phổ biến này cũng khiến Rolex trở thành một trong những mục tiêu bị sao chép nhiều nhất trên thị trường đồng hồ thế giới. Để tránh mua phải hàng nhái tinh vi, bạn cần nắm vững các chi tiết đặc trưng dưới đây.
 
@@ -30,7 +30,7 @@ Kể từ năm 2002, Rolex đã khắc một logo vương miện siêu nhỏ b�
     category: 'Đánh giá & Review',
     author: 'Biên tập viên Minh Đức',
     readTime: '8 phút đọc',
-    thumbnail: 'http://localhost:5000/uploads/news/tin2.jpg',
+    thumbnail: '/uploads/news/tin2.jpg',
     views: 980,
     content: `Omega Speedmaster Professional Moonwatch là một trong những chiếc đồng hồ bấm giờ (Chronograph) nổi tiếng nhất trong lịch sử nhân loại. Không chỉ là một cỗ máy đếm giờ, nó là chứng nhân cho bước tiến vĩ đại nhất của công nghệ vũ trụ.
 
@@ -49,7 +49,7 @@ Trái tim của Moonwatch là cỗ máy lên cót tay Calibre 1861 (và sau này
     category: 'Xu hướng & Sự kiện',
     author: 'Trần Gia Bảo - Fashion Stylist',
     readTime: '5 phút đọc',
-    thumbnail: 'http://localhost:5000/uploads/news/tin3.jpg',
+    thumbnail: '/uploads/news/tin3.jpg',
     views: 1420,
     content: `Thị trường đồng hồ cao cấp năm 2026 đang chứng kiến sự giao thoa mạnh mẽ giữa tinh hoa thủ công truyền thống và phong cách tối giản đương đại. Cùng điểm qua 5 xu hướng dẫn đầu:
 
@@ -65,7 +65,7 @@ Trái tim của Moonwatch là cỗ máy lên cót tay Calibre 1861 (và sau này
     category: 'Cẩm nang sử dụng',
     author: 'Kỹ thuật viên Trọng Nghĩa',
     readTime: '7 phút đọc',
-    thumbnail: 'http://localhost:5000/uploads/news/tin4.jpg',
+    thumbnail: '/uploads/news/tin4.jpg',
     views: 860,
     content: `Để chiếc đồng hồ cơ Automatic luôn giữ được độ chính xác tuyệt đối và vẻ ngoài sáng bóng như mới, bạn cần ghi nhớ các nguyên tắc vàng sau:
 
@@ -80,7 +80,7 @@ Trái tim của Moonwatch là cỗ máy lên cót tay Calibre 1861 (và sau này
     category: 'Bộ sưu tập',
     author: 'Ban Biên Tập WatchStore',
     readTime: '6 phút đọc',
-    thumbnail: 'http://localhost:5000/uploads/news/tin5.jpg',
+    thumbnail: '/uploads/news/tin5.jpg',
     views: 1690,
     content: `Patek Philippe là ngọn hải đăng của ngành chế tác đồng hồ Thụy Sĩ. Mỗi tác phẩm xuất xưởng đều được hoàn thiện thủ công đến từng chi tiết vi mô, xứng đáng là gia bảo truyền đời.
 

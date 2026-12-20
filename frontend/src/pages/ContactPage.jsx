@@ -33,7 +33,7 @@ const ContactPage = () => {
     setSuccessMessage('');
     setErrorMessage('');
     try {
-      const { data } = await axios.post('http://localhost:5000/api/contacts', formData);
+      const { data } = await axios.post('/api/contacts', formData);
       const msg =
         data.message ||
         'Yêu cầu của bạn đã được gửi thành công! Đội ngũ cố vấn sẽ liên hệ hỗ trợ bạn sớm nhất.';

@@ -77,7 +77,8 @@ router.post('/', upload.single('image'), async (req, res) => {
 
     const subPath = req.query.folder === 'news' ? 'uploads/news' : 'uploads';
     const relativeUrl = `/${subPath}/${req.file.filename}`;
-    const fullUrl = `http://localhost:5000${relativeUrl}`;
+    const baseUrl = (process.env.BACKEND_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+    const fullUrl = `${baseUrl}${relativeUrl}`;
 
     res.json({
       message: 'Tải và tối ưu kích thước ảnh thành công',
@@ -95,6 +96,7 @@ router.post('/', upload.single('image'), async (req, res) => {
 // @access  Public
 router.get('/files', (req, res) => {
   try {
+    const baseUrl = (process.env.BACKEND_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
     const filesList = [];
     const validExts = ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg'];
 
@@ -108,7 +110,7 @@ router.get('/files', (req, res) => {
           filesList.push({
             name: f,
             folder: 'uploads',
-            url: `http://localhost:5000/uploads/${encodeURIComponent(f)}`,
+            url: `${baseUrl}/uploads/${encodeURIComponent(f)}`,
             size: (stat.size / 1024).toFixed(1) + ' KB',
             createdAt: stat.mtime,
           });
@@ -126,7 +128,7 @@ router.get('/files', (req, res) => {
           filesList.push({
             name: f,
             folder: 'uploads/news',
-            url: `http://localhost:5000/uploads/news/${encodeURIComponent(f)}`,
+            url: `${baseUrl}/uploads/news/${encodeURIComponent(f)}`,
             size: (stat.size / 1024).toFixed(1) + ' KB',
             createdAt: stat.mtime,
           });

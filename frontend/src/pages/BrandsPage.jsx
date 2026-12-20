@@ -27,7 +27,7 @@ const BrandsPage = () => {
 
   useEffect(() => {
     axios
-      .get('http://localhost:5000/api/products')
+      .get('/api/products')
       .then(({ data }) => setProducts(Array.isArray(data) ? data : []))
       .catch(() =>
         setError('Không tải được sản phẩm. Hãy kiểm tra kết nối máy chủ rồi thử tải lại.')
