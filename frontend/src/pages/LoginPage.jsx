@@ -95,25 +95,26 @@ const LoginPage = () => {
             />
           </div>
 
-          {message && (
+          {(message || demoOtp) && (
             <div
               role="status"
               className="mb-5 rounded-2xl bg-emerald-500/12 border border-emerald-500/30 px-4 py-3 text-xs sm:text-sm text-emerald-200"
             >
-              <div>{message}</div>
-              {demoOtp && (
-                <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-[#07080b]/70 border border-[#d4af37]/35 px-3 py-2">
-                  <span className="font-mono text-lg font-bold tracking-[0.35em] text-[#f0d78c]">
+              {demoOtp ? (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xl font-bold tracking-[0.35em] text-[#f0d78c]">
                     {demoOtp}
                   </span>
                   <button
                     type="button"
                     onClick={() => setOtp(demoOtp)}
-                    className="px-3 py-1 rounded-full bg-gold-gradient text-[#07080b] text-xs font-bold hover:brightness-110 transition-all"
+                    className="px-3.5 py-1.5 rounded-full bg-gold-gradient text-[#07080b] text-xs font-bold hover:brightness-110 transition-all shrink-0"
                   >
                     Điền nhanh
                   </button>
                 </div>
+              ) : (
+                <div>{message}</div>
               )}
             </div>
           )}

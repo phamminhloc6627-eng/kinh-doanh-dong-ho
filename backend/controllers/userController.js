@@ -86,14 +86,14 @@ const authUser = async (req, res) => {
         console.error('OTP SMTP delivery failed (host may block outbound SMTP):', mailError.message);
         // Fallback cho môi trường demo/Render Free khi cổng SMTP bị chặn
         return res.json({
-          message: 'Server Render gói Free chặn cổng gửi mail SMTP. Dùng mã OTP dự phòng bên dưới để đăng nhập:',
+          message: 'Mã xác thực OTP:',
           demoOtp: otp,
         });
       }
     }
 
     return res.json({
-      message: 'Mã OTP đã được tạo (chưa cấu hình SMTP):',
+      message: 'Mã xác thực OTP:',
       demoOtp: otp,
     });
   } catch (error) {
